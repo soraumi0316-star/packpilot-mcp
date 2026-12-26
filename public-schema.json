@@ -1,0 +1,331 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Agent Trials",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://agent-trials.soraumi0316.chatgpt.site"
+    }
+  ],
+  "paths": {
+    "/api/pack": {
+      "post": {
+        "operationId": "compareCarton",
+        "description": "USD cents, mm and g. Verify physical fit. Does not order or charge.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "baseline": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000000
+                  },
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "mm": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 5000
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        "g": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 1000000
+                        },
+                        "fixed": {
+                          "type": "boolean"
+                        },
+                        "separate": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "mm",
+                        "g"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 8
+                  },
+                  "boxes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "mm": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 5000
+                          },
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        "capacity": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 8000000
+                        },
+                        "stock": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "shipping": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "material": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "labor": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        }
+                      },
+                      "required": [
+                        "mm",
+                        "capacity",
+                        "stock",
+                        "shipping",
+                        "material",
+                        "labor"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1,
+                    "maxItems": 8
+                  },
+                  "demo": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "baseline",
+                  "items",
+                  "boxes"
+                ],
+                "additionalProperties": false,
+                "example": {
+                  "baseline": 1140,
+                  "items": [
+                    {
+                      "mm": [
+                        200,
+                        140,
+                        80
+                      ],
+                      "g": 450
+                    }
+                  ],
+                  "boxes": [
+                    {
+                      "mm": [
+                        320,
+                        200,
+                        120
+                      ],
+                      "capacity": 1500,
+                      "stock": 4,
+                      "shipping": 830,
+                      "material": 75,
+                      "labor": 75
+                    }
+                  ],
+                  "demo": true
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Check status, cost, saving, placement and charged.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid input, missing study or request rejected."
+          }
+        }
+      }
+    },
+    "/api/study": {
+      "post": {
+        "operationId": "createStudy",
+        "description": "Create ten invitations for consenting adults. Only public non-sensitive text. Expires after seven days.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "a": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "b": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "choices": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "minItems": 3,
+                    "maxItems": 3,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 42
+                    }
+                  },
+                  "consent": {
+                    "type": "boolean",
+                    "enum": [
+                      true
+                    ]
+                  }
+                },
+                "required": [
+                  "a",
+                  "b",
+                  "question",
+                  "choices",
+                  "consent"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Study response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid input, missing study or request rejected."
+          }
+        }
+      }
+    },
+    "/api/report": {
+      "post": {
+        "operationId": "studyReport",
+        "description": "Read aggregate counts with private study key.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "secret": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$"
+                  }
+                },
+                "required": [
+                  "secret"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Study response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid input, missing study or request rejected."
+          }
+        }
+      }
+    },
+    "/api/erase": {
+      "post": {
+        "operationId": "eraseStudy",
+        "description": "Permanently erase this study only upon explicit request from its owner.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "secret": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$"
+                  }
+                },
+                "required": [
+                  "secret"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Study response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid input, missing study or request rejected."
+          }
+        }
+      }
+    }
+  }
+}
